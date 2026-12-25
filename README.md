@@ -92,12 +92,25 @@ All exceptions extend `Alcedo\Money\Exceptions\MoneyException`:
 - Rejects floats and arbitrary string formats; prevents silent precision loss and huge-digit DoS.
 - See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
-## Testing
+## Full-Stack Console (Pure PHP Library + Laravel REST API + Next.js)
+
+The core library in `src/` remains **100% framework-agnostic (zero Laravel dependency)**. In addition, this repository ships:
+
+- `backend/`: Laravel REST API integration (`MoneyApiController` + `routes/api.php`) calling `Alcedo\Money\Money` and `CurrencyConverter` directly (zero financial math in JavaScript).
+- `frontend/`: Next.js App Router + React + TypeScript (strict) + Tailwind CSS interactive Monetary Calculator, Precision Comparison, Currency Converter, and Calculation History.
 
 ```bash
+# Core PHP library tests & static analysis
 composer test
 composer analyse
 composer format:test
+
+# Next.js frontend checks & production build
+cd frontend
+npm install
+npm run typecheck
+npm run test
+npm run build
 ```
 
 ## Compatibility

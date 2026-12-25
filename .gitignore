@@ -1,5 +1,10 @@
 /vendor/
 /composer.lock
+/backend/vendor/
+/backend/composer.lock
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
 /.phpunit.cache/
 /.phpunit.result.cache
 /.phpstan.cache/

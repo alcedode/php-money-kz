@@ -1,0 +1,26 @@
+{
+    "name": "alcedode/php-money-kz-api",
+    "description": "Laravel REST API integration layer exposing alcedode/php-money-kz exact arithmetic to the Next.js console.",
+    "type": "project",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": ".."
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "alcedode/php-money-kz": "@dev",
+        "illuminate/http": "^11.0|^12.0",
+        "illuminate/routing": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Alcedo\\MoneyApi\\": "app/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
