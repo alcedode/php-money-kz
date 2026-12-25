@@ -1,0 +1,53 @@
+{
+    "name": "alcedode/php-money-kz",
+    "description": "Framework-agnostic PHP library for exact monetary arithmetic without floats, with first-class Angolan Kwanza (AOA) support.",
+    "keywords": [
+        "php",
+        "money",
+        "kwanza",
+        "aoa",
+        "angola",
+        "currency",
+        "bcmath",
+        "decimal",
+        "finance"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Alcedo",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-bcmath": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Alcedo\\Money\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Alcedo\\Money\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "format": "vendor/bin/pint",
+        "format:test": "vendor/bin/pint --test"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
