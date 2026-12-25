@@ -1,13 +1,34 @@
 # php-money-kz
 
 [![Tests](https://github.com/alcedode/php-money-kz/actions/workflows/tests.yml/badge.svg)](https://github.com/alcedode/php-money-kz/actions/workflows/tests.yml)
-[![PHP Version](https://img.shields.io/badge/php-%5E8.2-777BB4.svg)](https://www.php.net/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![bcmath](https://img.shields.io/badge/ext--bcmath-Zero%20Floats-059669)](src/DecimalMath.php)
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PHPStan](https://img.shields.io/badge/PHPStan-Level%208-2A5298)](phpstan.neon)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/alcedode/php-money-kz)](https://github.com/alcedode/php-money-kz/releases)
 
-Framework-agnostic PHP library for exact monetary arithmetic without floating-point errors, with first-class support for the Angolan Kwanza (`AOA` / `Kz`).
+Framework-agnostic PHP library for exact monetary arithmetic without floating-point errors (`AOA` / `Kz`), paired with a Laravel REST API integration and Next.js 15 TypeScript calculator console.
 
 > [Versão em Português](README.pt.md)
+
+## Tech Stack & Verified Test Coverage
+
+| Layer | Technologies | Verification |
+| --- | --- | --- |
+| Core Library (`src/`) | Pure PHP 8.2–8.4 (`strict_types`), `ext-bcmath` (zero Laravel dependency) | 34 PHPUnit tests (72 assertions), PHPStan Level 8, Pint PSR-12 |
+| API & UI (`backend/`, `frontend/`) | Laravel REST API, Next.js 15 App Router, React 19, TypeScript (strict), Tailwind CSS 4 | `tsc --noEmit`, Vitest + React Testing Library, `next build` |
+
+| Promised Capability | Verified In |
+| --- | --- |
+| Exact addition, subtraction, multiplication, division, penny-exact `allocate()`, overflow & currency-mismatch guards | [`tests/Unit/MoneyArithmeticTest.php`](tests/Unit/MoneyArithmeticTest.php) |
+| All 6 rounding modes (`HALF_UP`, `HALF_DOWN`, `HALF_EVEN`, `CEILING`, `FLOOR`, `TRUNCATE`) & `PHP_INT_MIN/MAX` boundaries | [`tests/Unit/RoundingAndPrecisionTest.php`](tests/Unit/RoundingAndPrecisionTest.php) |
+| Exact decimal currency conversion (`AOA`, `USD`, `EUR`, `JPY`, etc.) | [`tests/Unit/CurrencyAndConversionTest.php`](tests/Unit/CurrencyAndConversionTest.php) |
+| Kwanza formatting (`30 475,00 Kz`) & JSON serialization round-trips | [`tests/Unit/SerializationAndFormattingTest.php`](tests/Unit/SerializationAndFormattingTest.php) |
+| Next.js Monetary Calculator UI delegating math strictly to PHP API | [`frontend/src/__tests__/MoneyCalculator.test.tsx`](frontend/src/__tests__/MoneyCalculator.test.tsx) |
 
 ## Problem It Solves
 

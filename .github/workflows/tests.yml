@@ -7,37 +7,42 @@ on:
     branches: [main]
 
 jobs:
-  tests:
+  backend:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         php: ['8.2', '8.3', '8.4']
 
-    name: PHP ${{ matrix.php }}
+    name: Backend PHP ${{ matrix.php }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: bcmath
           coverage: none
+      - run: composer validate --strict
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: composer test
+      - run: composer analyse
+      - run: composer format:test
 
-      - name: Validate composer.json
-        run: composer validate --strict
-
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
-
-      - name: Run PHPUnit
-        run: composer test
-
-      - name: Run PHPStan
-        run: composer analyse
-
-      - name: Check PSR-12 formatting
-        run: composer format:test
+  frontend:
+    runs-on: ubuntu-latest
+    name: Frontend Next.js / TypeScript / Vitest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run test
+      - run: npm run build
+      - run: npm run typecheck
